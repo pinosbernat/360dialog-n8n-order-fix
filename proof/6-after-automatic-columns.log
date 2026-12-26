@@ -1,0 +1,5 @@
+The second agent's own script, unchanged, on the corrected branch
+columns: event, messageId, from, waId, fromUserId, userId, parentUserId, username, contactName, timestamp, type, audioId, mediaMimeType, buttonText, buttonPayload, documentId, caption, text, imageId, interactiveReplyId, interactiveReplyTitle, latitude, longitude, stickerId, systemBody, oldUserId, newUserId, videoId
+of the 25 samples, 1.0.2 stops the Postgres workflow on 0 and the branch, version 1, on 0
+columns: event, messageId, from, waId, fromUserId, userId, parentUserId, username, contactName, timestamp, type, text
+of the 25 samples, 1.0.2 stops the Postgres workflow on 13 and the branch, version 1, on 13

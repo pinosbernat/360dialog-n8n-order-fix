@@ -1,0 +1,47 @@
+columns: event, messageId, from, waId, fromUserId, userId, parentUserId, username, contactName, timestamp, type, audioId, mediaMimeType, buttonText, buttonPayload, documentId, caption, text, imageId, interactiveReplyId, interactiveReplyTitle, latitude, longitude, stickerId, systemBody, oldUserId, newUserId, videoId
+contacts (contacts)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+edit (edit)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+interactive (interactive)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+order (order)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+reaction (reaction)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+reaction (reaction)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+revoke (revoke)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+unsupported (unsupported)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+flows (nfm_reply) (interactive)
+   Postgres  1.0.2: row saved
+             branch, version 1: STOPS: Column 'raw' does not exist in selected table
+   Sheets    1.0.2: no new column
+             branch, version 1: adds raw
+of the 25 samples, 1.0.2 stops the Postgres workflow on 0 and the branch, version 1, on 9

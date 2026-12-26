@@ -1,0 +1,16 @@
+{
+	"name": "360dialog-n8n-order-fix",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"verify": "node run.mjs"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"devDependencies": {
+		"n8n-workflow": "2.49.3",
+		"vitest": "4.1.12"
+	}
+}

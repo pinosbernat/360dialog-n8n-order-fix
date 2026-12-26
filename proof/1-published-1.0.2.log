@@ -1,0 +1,130 @@
+@360dialog/n8n-nodes-360dialog 1.0.2 | n8n-workflow 2.50.15 (\n8n-workflow\dist\cjs\index.js, NodeApiError is function) | node v24.22.1
+
+audio (audio): carries 5 values, 3 never reach the workflow
+   lost: audio.sha256=wvqXMe6n7n1W0zphvLPoLj+s/NtKqmr3zZ7YzTP7xFI= | audio.url=https://lookaside.fbsbx.com/whatsapp_business/attachments/?m | audio.voice=true
+button (button): carries 4 values, 2 never reach the workflow
+   lost: context.from=15550783881 | context.id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA
+contacts (contacts): carries 7 values, 7 never reach the workflow
+   lost: contacts.0.name.first_name=Barbara | contacts.0.name.last_name=Johnson | contacts.0.name.formatted_name=Barbara J. Johnson | contacts.0.org.company=Social Tsunami | contacts.0.phones.0.phone=+1 (415) 555-0829 | contacts.0.phones.0.wa_id=14125550829 | contacts.0.phones.0.type=MOBILE
+document (document): carries 6 values, 3 never reach the workflow
+   lost: document.filename=receipt.pdf | document.sha256=V5OPpLD/gEG6Xjg0MbmQDLFgcKsL+j5LfY4ny/pZ4MY= | document.url=https://lookaside.fbsbx.com/whatsapp_business/attachments/?m
+edit (edit): carries 8 values, 8 never reach the workflow
+   lost: edit.original_message_id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA | edit.message.context.id=M0 | edit.message.type=image | edit.message.image.caption=Updated image caption | edit.message.image.mime_type=image/jpeg | edit.message.image.sha256=a1b2c3d4e5f6... | edit.message.image.id=1234567890 | edit.message.image.url=https://media.example.com/updated-image.jpg
+group (text): carries 2 values, 1 never reach the workflow
+   lost: group_id=HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA
+image (image): carries 5 values, 2 never reach the workflow
+   lost: image.sha256=SfInY0gGKTsJlUWbwxC1k+FAD0FZHvzwfpvO0zX0GUI= | image.url=https://lookaside.fbsbx.com/whatsapp_business/attachments/?m
+interactive (interactive): carries 6 values, 4 never reach the workflow
+   lost: context.from=15550783881 | context.id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA | interactive.type=list_reply | interactive.list_reply.description=Next Day to 2 Days
+interactive (interactive): carries 5 values, 3 never reach the workflow
+   lost: context.from=15550783881 | context.id=wamid.HBgLMTY1MDM4Nzk0MzkVAgARGBI3MEM2RUJFNkI0RENGQTVDRjUA | interactive.type=button_reply
+interactive (interactive): carries 8 values, 8 never reach the workflow
+   lost: interactive.type=product | interactive.product.retailer_id=2lc20305pt | interactive.product.title=Classic T-Shirt | interactive.product.description=100% cotton, unisex fit | interactive.product.currency_code=USD | interactive.product.price_amount=1000 | interactive.product.sale_price_amount=800 | interactive.product.url=https://example.com/products/classic-t-shirt
+location (location): carries 5 values, 3 never reach the workflow
+   lost: location.address=101 Forest Ave, Palo Alto, CA 94301 | location.name=Philz Coffee | location.url=https://philzcoffee.com/
+order (order): carries 10 values, 10 never reach the workflow
+   lost: order.catalog_id=194836987003835 | order.text=Love these! | order.product_items.0.product_retailer_id=di9ozbzfi4 | order.product_items.0.quantity=2 | order.product_items.0.item_price=30 | order.product_items.0.currency=USD | order.product_items.1.product_retailer_id=nqryix03ez | order.product_items.1.quantity=1 | order.product_items.1.item_price=25 | order.product_items.1.currency=USD
+reaction (reaction): carries 2 values, 2 never reach the workflow
+   lost: reaction.message_id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA | reaction.emoji=👍
+reaction (reaction): carries 1 values, 1 never reach the workflow
+   lost: reaction.message_id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA
+revoke (revoke): carries 1 values, 1 never reach the workflow
+   lost: revoke.original_message_id=wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRA
+sticker (sticker): carries 5 values, 3 never reach the workflow
+   lost: sticker.sha256=wvqXMe6n7n1W0zphvLPoLj+s/NtKqmr3zZ7YzTP7xFI= | sticker.url=https://lookaside.fbsbx.com/whatsapp_business/attachments/?m | sticker.animated=true
+system (system): carries 7 values, 5 never reach the workflow
+   lost: system.wa_id=12195555358 | system.type=user_changed_number | system.parent_user_id=US.ENT.506847293015824 | system.previous_user_id=US.10230984751029384756 | system.previous_parent_user_id=US.ENT.918273645500112
+system (system): carries 6 values, 4 never reach the workflow
+   lost: system.type=user_changed_user_id | system.parent_user_id=US.ENT.506847293015824 | system.previous_user_id=US.10230984751029384756 | system.previous_parent_user_id=US.ENT.918273645500112
+text (text): carries 1 values, 0 never reach the workflow
+text (text): carries 1 values, 0 never reach the workflow
+text (text): carries 5 values, 4 never reach the workflow
+   lost: context.from=15550783881 | context.id=wamid.HBgLMTY1MDM4Nzk0MzkVAgARGA9wcm9kdWN0X2lucXVpcnkA | context.referred_product.catalog_id=194836987003835 | context.referred_product.product_retailer_id=di9ozbzfi4
+text (text): carries 10 values, 9 never reach the workflow
+   lost: referral.source_url=https://fb.me/3cr4Wqqkv | referral.source_id=120226305854810726 | referral.source_type=ad | referral.body=Summer Succulents are here! | referral.headline=Chat with us | referral.media_type=image | referral.image_url=https://scontent.xx.fbcdn.net/v/t45.1... | referral.ctwa_clid=Aff-n8ZTODiE79d22KtAwQKj9e_mIEOOj27vDVwFjN80dp4_0NiNhEgpGo0A | referral.welcome_message.text=Hi there! Let us know how we can help!
+unsupported (unsupported): carries 5 values, 5 never reach the workflow
+   lost: errors.0.code=131051 | errors.0.title=Message type unknown | errors.0.message=Message type unknown | errors.0.error_data.details=Message type is currently not supported. | unsupported.type=edit
+video (video): carries 5 values, 2 never reach the workflow
+   lost: video.sha256=vdGU5X4caz12KwFgYwpljlUNqMt1YnkH+5GkPc3mMnc= | video.url=https://lookaside.fbsbx.com/whatsapp_business/attachments/?m
+flows (nfm_reply) (interactive): carries 6 values, 6 never reach the workflow
+   lost: context.from=15550783881 | context.id=wamid.FLOW_SENT_BY_THE_SHOP | interactive.type=nfm_reply | interactive.nfm_reply.name=flow | interactive.nfm_reply.body=Sent | interactive.nfm_reply.response_json={"flow_token":"booking-1","name":"Jane","date":"2027-01-04",
+
+Meta's order sample goes in as:
+{
+  "from": "16505551234",
+  "from_user_id": "US.13491208655302741918",
+  "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+  "timestamp": "1750096325",
+  "type": "order",
+  "order": {
+    "catalog_id": "194836987003835",
+    "text": "Love these!",
+    "product_items": [
+      {
+        "product_retailer_id": "di9ozbzfi4",
+        "quantity": 2,
+        "item_price": 30,
+        "currency": "USD"
+      },
+      {
+        "product_retailer_id": "nqryix03ez",
+        "quantity": 1,
+        "item_price": 25,
+        "currency": "USD"
+      }
+    ]
+  }
+}
+
+and the workflow receives:
+{
+  "event": "message",
+  "messageId": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+  "from": "16505551234",
+  "waId": "16505551234",
+  "fromUserId": "US.13491208655302741918",
+  "userId": "US.13491208655302741918",
+  "contactName": "Sheena Nelson",
+  "timestamp": "2025-06-16T17:52:05.000Z",
+  "type": "order"
+}
+
+flows (nfm_reply): the workflow receives
+{
+  "event": "message",
+  "messageId": "wamid.FLOW",
+  "from": "16505551234",
+  "waId": "16505551234",
+  "fromUserId": "US.13491208655302741918",
+  "userId": "US.13491208655302741918",
+  "contactName": "Sheena Nelson",
+  "timestamp": "2025-06-16T17:52:05.000Z",
+  "type": "interactive"
+}
+
+contacts: the workflow receives
+{
+  "event": "message",
+  "messageId": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+  "from": "16505551234",
+  "waId": "16505551234",
+  "fromUserId": "US.13491208655302741918",
+  "userId": "US.13491208655302741918",
+  "contactName": "Sheena Nelson",
+  "timestamp": "2025-04-11T04:08:16.000Z",
+  "type": "contacts"
+}
+
+reaction: the workflow receives
+{
+  "event": "message",
+  "messageId": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+  "from": "16505551234",
+  "waId": "16505551234",
+  "fromUserId": "US.13491208655302741918",
+  "userId": "US.13491208655302741918",
+  "contactName": "Sheena Nelson",
+  "timestamp": "2025-06-08T21:52:24.000Z",
+  "type": "reaction"
+}
+exit 0

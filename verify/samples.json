@@ -1,0 +1,1258 @@
+[
+ {
+  "name": "audio",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/audio/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "audio",
+          "audio": {
+           "mime_type": "audio/ogg; codecs=opus",
+           "sha256": "wvqXMe6n7n1W0zphvLPoLj+s/NtKqmr3zZ7YzTP7xFI=",
+           "id": "1908647269898587",
+           "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=133...",
+           "voice": true
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "button",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/button/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "context": {
+           "from": "15550783881",
+           "id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA="
+          },
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1750091045",
+          "type": "button",
+          "button": {
+           "payload": "Unsubscribe",
+           "text": "Unsubscribe"
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "shared contact",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/contacts/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "contacts",
+          "contacts": [
+           {
+            "name": {
+             "first_name": "Barbara",
+             "last_name": "Johnson",
+             "formatted_name": "Barbara J. Johnson"
+            },
+            "org": {
+             "company": "Social Tsunami"
+            },
+            "phones": [
+             {
+              "phone": "+1 (415) 555-0829",
+              "wa_id": "14125550829",
+              "type": "MOBILE"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "document",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/document/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "document",
+          "document": {
+           "caption": "my receipt",
+           "filename": "receipt.pdf",
+           "mime_type": "application/pdf",
+           "sha256": "V5OPpLD/gEG6Xjg0MbmQDLFgcKsL+j5LfY4ny/pZ4MY=",
+           "id": "622684793477189",
+           "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=133..."
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "edit",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/edit/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1749854575",
+          "type": "edit",
+          "edit": {
+           "original_message_id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA=",
+           "message": {
+            "context": {
+             "id": "M0"
+            },
+            "type": "image",
+            "image": {
+             "caption": "Updated image caption",
+             "mime_type": "image/jpeg",
+             "sha256": "a1b2c3d4e5f6...",
+             "id": "1234567890",
+             "url": "https://media.example.com/updated-image.jpg"
+            }
+           }
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "group",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/group/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Tiago Mingo"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "group_id": "HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA",
+          "id": "wamid.HASDI128HJOPUERIH82ahdasd09ASDHi5>",
+          "timestamp": "1744344496",
+          "text": {
+           "body": "What does everyone think about this?"
+          },
+          "type": "text"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "image",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/image/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "image",
+          "image": {
+           "caption": "Taj Mahal",
+           "mime_type": "image/jpeg",
+           "sha256": "SfInY0gGKTsJlUWbwxC1k+FAD0FZHvzwfpvO0zX0GUI=",
+           "id": "1003383421387256",
+           "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=133..."
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "list reply",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/interactive/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "context": {
+           "from": "15550783881",
+           "id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA="
+          },
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1749854575",
+          "type": "interactive",
+          "interactive": {
+           "type": "list_reply",
+           "list_reply": {
+            "id": "priority_express",
+            "title": "Priority Mail Express",
+            "description": "Next Day to 2 Days"
+           }
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "button reply",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/interactive/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "context": {
+           "from": "15550783881",
+           "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgARGBI3MEM2RUJFNkI0RENGQTVDRjUA"
+          },
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTZBQzg0MzQ4QjRCM0NGNkVGOAA=",
+          "timestamp": "1750025136",
+          "type": "interactive",
+          "interactive": {
+           "type": "button_reply",
+           "button_reply": {
+            "id": "cancel-button",
+            "title": "Cancel"
+           }
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "shared product",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/interactive/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTZBQzg0MzQ4QjRCM0NGNkVGOAA=",
+          "timestamp": "1750025136",
+          "type": "interactive",
+          "interactive": {
+           "type": "product",
+           "product": {
+            "retailer_id": "2lc20305pt",
+            "title": "Classic T-Shirt",
+            "description": "100% cotton, unisex fit",
+            "currency_code": "USD",
+            "price_amount": 1000,
+            "sale_price_amount": 800,
+            "url": "https://example.com/products/classic-t-shirt"
+           }
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "location",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/location/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1744344496",
+          "location": {
+           "address": "101 Forest Ave, Palo Alto, CA 94301",
+           "latitude": 37.44221496582,
+           "longitude": -122.16165924072,
+           "name": "Philz Coffee",
+           "url": "https://philzcoffee.com/"
+          },
+          "type": "location"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "order",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/order/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1750096325",
+          "type": "order",
+          "order": {
+           "catalog_id": "194836987003835",
+           "text": "Love these!",
+           "product_items": [
+            {
+             "product_retailer_id": "di9ozbzfi4",
+             "quantity": 2,
+             "item_price": 30,
+             "currency": "USD"
+            },
+            {
+             "product_retailer_id": "nqryix03ez",
+             "quantity": 1,
+             "item_price": 25,
+             "currency": "USD"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "reaction",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/reaction/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1749419544",
+          "type": "reaction",
+          "reaction": {
+           "message_id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA=",
+           "emoji": "👍"
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "removed reaction",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/reaction/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1749419544",
+          "type": "reaction",
+          "reaction": {
+           "message_id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA="
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "deleted message",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/revoke/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1749854575",
+          "type": "revoke",
+          "revoke": {
+           "original_message_id": "wamid.HBgLMTQxMjU1NTA4MjkVAgASGBQzQUNCNjk5RDUwNUZGMUZEM0VBRAA="
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "sticker",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/sticker/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "sticker",
+          "sticker": {
+           "mime_type": "image/webp",
+           "sha256": "wvqXMe6n7n1W0zphvLPoLj+s/NtKqmr3zZ7YzTP7xFI=",
+           "id": "1908647269898587",
+           "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=133...",
+           "animated": true
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "system",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "messages": [
+         {
+          "from": "16505551234",
+          "id": "wamid.HBgLMTk4MzU1NTE5NzQVAgASGAoxMTgyMDg2MjY3AA==",
+          "timestamp": "1750269342",
+          "system": {
+           "body": "User Sheena Nelson changed from 16505551234 to 12195555358",
+           "wa_id": "12195555358",
+           "type": "user_changed_number",
+           "user_id": "US.13491208655302741918",
+           "parent_user_id": "US.ENT.506847293015824",
+           "previous_user_id": "US.10230984751029384756",
+           "previous_parent_user_id": "US.ENT.918273645500112"
+          },
+          "type": "system"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "system",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "messages": [
+         {
+          "id": "wamid.HBgLMTk4MzU1NTE5NzQVAgASGAoxMTgyMDg2MjY3AA==",
+          "timestamp": "1750269342",
+          "system": {
+           "body": "User changed from US.10230984751029384756 to US.13491208655302741918",
+           "type": "user_changed_user_id",
+           "user_id": "US.13491208655302741918",
+           "parent_user_id": "US.ENT.506847293015824",
+           "previous_user_id": "US.10230984751029384756",
+           "previous_parent_user_id": "US.ENT.918273645500112"
+          },
+          "type": "system"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "text",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1749416383",
+          "type": "text",
+          "text": {
+           "body": "Does it come in another color?"
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "text",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson",
+           "username": "realsheenanelson"
+          },
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1749416383",
+          "type": "text",
+          "text": {
+           "body": "Does it come in another color?"
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "text",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "419561257915477",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "context": {
+           "from": "15550783881",
+           "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgARGA9wcm9kdWN0X2lucXVpcnkA",
+           "referred_product": {
+            "catalog_id": "194836987003835",
+            "product_retailer_id": "di9ozbzfi4"
+           }
+          },
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTA2NTUwRkNEMDdFQjJCRUU0NQA=",
+          "timestamp": "1750016800",
+          "text": {
+           "body": "Is this still available?"
+          },
+          "type": "text"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "text",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "referral": {
+           "source_url": "https://fb.me/3cr4Wqqkv",
+           "source_id": "120226305854810726",
+           "source_type": "ad",
+           "body": "Summer Succulents are here!",
+           "headline": "Chat with us",
+           "media_type": "image",
+           "image_url": "https://scontent.xx.fbcdn.net/v/t45.1...",
+           "ctwa_clid": "Aff-n8ZTODiE79d22KtAwQKj9e_mIEOOj27vDVwFjN80dp4_0NiNhEgpGo0AHemvuSoifXaytfTzcchptiErTKCqTrJ5nW1h7IHYeYymGb5K5J5iTROpBhWAGaIAeUzHL50",
+           "welcome_message": {
+            "text": "Hi there! Let us know how we can help!"
+           }
+          },
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUQ0N0VFMDA2MTQ0RkJFNkNDNAA=",
+          "timestamp": "1750275992",
+          "text": {
+           "body": "Can I get more info about this?"
+          },
+          "type": "text"
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "unsupported message",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/unsupported/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=",
+          "timestamp": "1750090702",
+          "errors": [
+           {
+            "code": 131051,
+            "title": "Message type unknown",
+            "message": "Message type unknown",
+            "error_data": {
+             "details": "Message type is currently not supported."
+            }
+           }
+          ],
+          "type": "unsupported",
+          "unsupported": {
+           "type": "edit"
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "video",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/video/",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQTRBNjU5OUFFRTAzODEwMTQ0RgA=",
+          "timestamp": "1744344496",
+          "type": "video",
+          "video": {
+           "caption": "Timelapse of growth",
+           "mime_type": "video/mp4",
+           "sha256": "vdGU5X4caz12KwFgYwpljlUNqMt1YnkH+5GkPc3mMnc=",
+           "id": "731675419373506",
+           "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=133..."
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "completed form",
+  "source": "https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowswebhooks (Meta prints it with placeholders; filled in for these checks)",
+  "payload": {
+   "object": "whatsapp_business_account",
+   "entry": [
+    {
+     "id": "102290129340398",
+     "changes": [
+      {
+       "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+         "display_phone_number": "15550783881",
+         "phone_number_id": "106540352242922"
+        },
+        "contacts": [
+         {
+          "profile": {
+           "name": "Sheena Nelson"
+          },
+          "wa_id": "16505551234",
+          "user_id": "US.13491208655302741918"
+         }
+        ],
+        "messages": [
+         {
+          "from": "16505551234",
+          "from_user_id": "US.13491208655302741918",
+          "id": "wamid.FLOW",
+          "timestamp": "1750096325",
+          "type": "interactive",
+          "context": {
+           "from": "15550783881",
+           "id": "wamid.FLOW_SENT_BY_THE_SHOP"
+          },
+          "interactive": {
+           "type": "nfm_reply",
+           "nfm_reply": {
+            "name": "flow",
+            "body": "Sent",
+            "response_json": "{\"flow_token\":\"booking-1\",\"name\":\"Jane\",\"date\":\"2027-01-04\",\"time\":\"18:30\"}"
+           }
+          }
+         }
+        ]
+       },
+       "field": "messages"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

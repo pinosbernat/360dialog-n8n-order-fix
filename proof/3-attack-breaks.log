@@ -1,0 +1,17 @@
+base     unbroken: 53 pass, 0 fail
+SURVIVES version-1.1-not-offered: 53 pass, 0 fail
+SURVIVES version-1-dropped: 53 pass, 0 fail
+SURVIVES raw-on-status-updates-from-1.1: 53 pass, 0 fail
+SURVIVES version-1-raw-on-video-audio-document-sticker: 53 pass, 0 fail
+caught   version-1-raw-on-system: 52 pass, 1 fail
+caught   version-1-raw-on-location: 52 pass, 1 fail
+caught   version-1-raw-on-button: 52 pass, 1 fail
+caught   version-1-raw-on-list-reply: 52 pass, 1 fail
+caught   version-1-no-raw-on-any-interactive: 50 pass, 3 fail
+caught   raw-is-the-whole-envelope: 26 pass, 27 fail
+caught   raw-as-text: 26 pass, 27 fail
+caught   raw-prices-turned-to-text: 50 pass, 3 fail
+caught   order-note-leaks-into-text: 51 pass, 2 fail
+SURVIVES shared-number-leaks-into-from: 53 pass, 0 fail
+SURVIVES echo-passes-from-1.1: 53 pass, 0 fail
+SURVIVES resend-passes-from-1.1: 53 pass, 0 fail

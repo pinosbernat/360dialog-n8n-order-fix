@@ -1,0 +1,48 @@
+Installing vitest and n8n-workflow...
+
+Their code at d78a7e1, and the fix
+ok    their code, their tests: 0 fail, 41 pass
+ok    their code, with our tests added: 33 fail (11 for the faults, 22 because there is no version 1.1), 58 pass
+ok    the fix: 0 fail, 91 pass
+
+What the builder delivered, before the attack
+ok    the first version, with its own tests: 0 fail, 80 pass
+
+Broken on purpose, one way at a time
+ok    the first version: its tests notice 0 of 7 breaks
+      version 1.1 not offered: 1 red
+      version 1 dropped: 1 red
+      raw on status updates from 1.1: 1 red
+      raw in version 1 on video, audio, document and sticker: 4 red
+      shared number copied into from: 2 red
+      echoes let through from 1.1: 1 red
+      resends let through from 1.1: 1 red
+      raw in version 1 on orders and other messages without fields: 16 red
+      raw on every version 1 item: 31 red
+      one item per product: 2 red
+      the two IDs swapped: 5 red
+      no raw at all: 27 red
+      raw is the whole request: 21 red
+      raw as text: 21 red
+      prices turned to text: 2 red
+      raw only on messages without fields: 8 red
+      an order's note copied into text: 1 red
+      shared number copied into waId: 2 red
+ok    the fix: its tests notice 18 of 18 breaks
+
+The samples
+      25 messages, a table with 28 columns     arrive empty   stop Postgres
+ok    1.0.2, their code                                  9               0
+      empty: shared contact, edit, shared product, order, reaction, removed reaction, deleted message, unsupported message, completed form
+ok    first version, trigger already in use              0               9
+ok    the fix, trigger already in use                    9               0
+ok    the fix, new trigger                               0              25
+ok    the fix, new trigger, column raw added             0               0
+ok    1.0.2, their code, in queue mode                                   0
+ok    the fix, trigger already in use, in queue mode                     2
+
+The second patch, for old photos that start workflows
+ok    their code, with the new test: 1 fail, 41 pass
+ok    with the patch: 0 fail, 42 pass
+
+Everything as expected

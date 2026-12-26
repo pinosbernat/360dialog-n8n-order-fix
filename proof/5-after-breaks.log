@@ -1,0 +1,21 @@
+ok    unbroken: 64 pass, 0 fail
+ok    version 1.1 not offered: 63 pass, 1 fail
+ok    version 1 dropped: 63 pass, 1 fail
+ok    raw on status updates from 1.1: 63 pass, 1 fail
+ok    raw in version 1 on video, audio, document and sticker: 60 pass, 4 fail
+ok    shared number copied into from: 62 pass, 2 fail
+ok    echoes let through from 1.1: 63 pass, 1 fail
+ok    resends let through from 1.1: 63 pass, 1 fail
+ok    raw in version 1 on orders and other messages without fields: 48 pass, 16 fail
+ok    raw on every version 1 item: 33 pass, 31 fail
+ok    one item per product: 62 pass, 2 fail
+ok    the two IDs swapped: 59 pass, 5 fail
+ok    no raw at all: 37 pass, 27 fail
+ok    raw is the whole request: 43 pass, 21 fail
+ok    raw as text: 43 pass, 21 fail
+ok    prices turned to text: 62 pass, 2 fail
+ok    raw only on messages without fields: 56 pass, 8 fail
+ok    an order's note copied into text: 63 pass, 1 fail
+ok    shared number copied into waId: 62 pass, 2 fail
+all 18 breaks turn a test red
+exit 0

@@ -1,0 +1,48 @@
+1. The patch, on their main
+ok    clone
+ok    check out d78a7e1
+ok    add only our tests
+ok    the tests fail on their code
+        Test Files  2 failed (2)
+        Tests  33 failed | 31 passed (64)
+ok    add the rest of the patch
+2. What their CI runs
+ok    npm run lint
+ok    npm test
+        Test Files  3 passed (3)
+        Tests  91 passed (91)
+ok    npm run build
+ok    prettier on README, CHANGELOG and the new tests
+3. The build next to the published 1.0.2, inside n8n-core
+ok    same items in version 1, plus raw in 1.1
+        106 passed, 0 failed
+ok    Postgres and Google Sheets with automatic columns
+        a column for every field 1.0.2 fills (28)
+        1.0.2                                        Postgres stops on  0 of 25, Sheets gets new columns on 0
+        this branch, version 1                       Postgres stops on  0 of 25, Sheets gets new columns on 0
+        this branch, version 1.1                     Postgres stops on 25 of 25, Sheets gets new columns on 25
+        this branch, version 1.1, column raw added   Postgres stops on  0 of 25, Sheets gets new columns on 0
+        only the columns of a text message (12)
+        1.0.2                                        Postgres stops on 13 of 25, Sheets gets new columns on 13
+        this branch, version 1                       Postgres stops on 13 of 25, Sheets gets new columns on 13
+        this branch, version 1.1                     Postgres stops on 25 of 25, Sheets gets new columns on 25
+        this branch, version 1.1, column raw added   Postgres stops on 13 of 25, Sheets gets new columns on 13
+        version 1 stops and adds exactly what 1.0.2 does
+4. Broken on purpose
+ok    every break turns a test red
+        all 18 breaks turn a test red
+5. The older bug, in its own patch
+ok    second copy
+ok    add only its test
+ok    the test fails on their code
+        Test Files  1 failed (1)
+        Tests  1 failed | 14 passed (15)
+ok    add the fix
+ok    lint of the second patch
+ok    tests of the second patch
+        Test Files  2 passed (2)
+        Tests  42 passed (42)
+ok    build of the second patch
+
+everything as expected
+exit 0

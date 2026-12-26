@@ -1,0 +1,76 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f5cab46e3998d3d63c86980e57bc066da212eeb5..f223293555c4ccfad951913a52866863cef8164f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # Changelog
+ 
++## Unreleased
++
++- Trigger: ignore the chat history sync of WhatsApp Business app numbers. Photos and other media from past chats started the workflow as if they had just arrived.
++
+ ## 1.0.2
+ 
+ - Wrap rethrown errors in NodeApiError
+diff --git a/nodes/Dialog360/Dialog360Trigger.node.ts b/nodes/Dialog360/Dialog360Trigger.node.ts
+index 4bae7263ff11d43783a7d37204ed6d9161c90345..0dd87776961d58380ecea0c38e03f04ef9cc8b7e 100644
+--- a/nodes/Dialog360/Dialog360Trigger.node.ts
++++ b/nodes/Dialog360/Dialog360Trigger.node.ts
+@@ -200,6 +200,11 @@ export class Dialog360Trigger implements INodeType {
+ 
+ 		for (const entry of (payload.entry as IDataObject[] | undefined) ?? []) {
+ 			for (const change of (entry.changes as IDataObject[] | undefined) ?? []) {
++				// Past chats, sent once when a WhatsApp Business app number is
++				// connected. Its media comes in `messages`, like a new message.
++				if (change.field === 'history') {
++					continue;
++				}
+ 				const value = (change.value as IDataObject | undefined) ?? {};
+ 				const metadata = (value.metadata as IDataObject | undefined) ?? {};
+ 
+diff --git a/tests/Dialog360Trigger.test.ts b/tests/Dialog360Trigger.test.ts
+index 637bcf993f47350697d04f04849c00e13d6480ba..3592310eef1438bf650c1a6e929d0c31152137fa 100644
+--- a/tests/Dialog360Trigger.test.ts
++++ b/tests/Dialog360Trigger.test.ts
+@@ -41,7 +41,7 @@ const makeContext = (body: IDataObject, staticData: IDataObject = {}, opts: Cont
+ 		},
+ 	}) as unknown as IWebhookFunctions;
+ 
+-const envelope = (value: IDataObject): IDataObject => ({
++const envelope = (value: IDataObject, field = 'messages'): IDataObject => ({
+ 	object: 'whatsapp_business_account',
+ 	entry: [
+ 		{
+@@ -53,7 +53,7 @@ const envelope = (value: IDataObject): IDataObject => ({
+ 						metadata: { display_phone_number: '4915199999999', phone_number_id: 'PNID' },
+ 						...value,
+ 					},
+-					field: 'messages',
++					field,
+ 				},
+ 			],
+ 		},
+@@ -170,6 +170,23 @@ describe('Dialog360Trigger webhook', () => {
+ 		expect(out).toHaveLength(0);
+ 	});
+ 
++	// https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/history
++	it('ignores old media from the chat history sync', async () => {
++		const image = {
++			messages: [
++				{
++					id: 'wamid.history1',
++					from: '34680989836',
++					timestamp: '1720000003',
++					type: 'image',
++					image: { id: '24230790383178626', mime_type: 'image/jpeg' },
++				},
++			],
++		};
++		expect(await emitted(envelope(image, 'history'))).toHaveLength(0);
++		expect(await emitted(envelope(image))).toHaveLength(1);
++	});
++
+ 	it('ignores statuses-only payloads', async () => {
+ 		const out = await emitted(
+ 			envelope({

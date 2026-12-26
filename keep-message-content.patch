@@ -1,0 +1,541 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f5cab46e3998d3d63c86980e57bc066da212eeb5..a28e7d1f16258f3877be47aaae1cdd7974864aa7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## Unreleased
++
++- Trigger 1.1: new `raw` field with the message exactly as received. Orders, contacts, reactions, completed forms and other messages without fields of their own used to arrive without their content.
++- Triggers already in a workflow stay on version 1 and don't get `raw`: a new field can stop a workflow whose next step maps fields to columns automatically. To receive that content, replace the trigger with a new one. The node now says so in the editor.
++- Fixed the user IDs on `system` events, also in existing workflows. `oldUserId` held the current ID and now holds the previous one. The current ID is in `newUserId`, which used to be empty: if a later step maps fields to columns automatically, its table needs that column.
++
+ ## 1.0.2
+ 
+ - Wrap rethrown errors in NodeApiError
+diff --git a/README.md b/README.md
+index 9ca3ac1f04c2e3fce694177e6208d4a70b0cf2b8..5141957a55bb0e7e9ab5fe51fdf492cde58237bd 100644
+--- a/README.md
++++ b/README.md
+@@ -68,6 +68,42 @@ The **360dialog Trigger** node starts a workflow on the events you select:
+ - Events you didn't select are acknowledged with 200 but don't start the workflow.
+ - **Signature verification**: with a Webhook Secret on the credential, unsigned or wrongly signed requests get 401.
+ 
++### Original message
++
++`raw` holds the message exactly as received, including what has no field of its own: the products of an order, a shared contact, a reaction, the answers to a form (WhatsApp Flows), the ad a customer came from. A trigger you add now (version 1.1) has it on every message.
++
++Triggers already in a workflow stay on version 1, without `raw`, so updating the package doesn't change what your next steps receive, except for the two user IDs on `system` events. They still start on orders, contacts, reactions and forms, but without their content. To get it:
++
++1. Replace the trigger with a new 360dialog Trigger.
++2. If a later step maps fields to columns automatically, it gets `raw` too. Postgres stops until the table has a `raw` column; Google Sheets adds the column by itself.
++
++An order, shortened:
++
++```json
++{
++	"event": "message",
++	"contactName": "Sheena Nelson",
++	"type": "order",
++	"raw": {
++		"type": "order",
++		"order": {
++			"catalog_id": "194836987003835",
++			"text": "Love these!",
++			"product_items": [
++				{
++					"product_retailer_id": "di9ozbzfi4",
++					"quantity": 2,
++					"item_price": 30,
++					"currency": "USD"
++				}
++			]
++		}
++	}
++}
++```
++
++The products are in `{{ $json.raw.order.product_items }}`.
++
+ ## Compatibility
+ 
+ Requires n8n 1.x or 2.x, tested on 2.x. Built and tested against the 360dialog Cloud API hosting (`waba-v2.360dialog.io`).
+diff --git a/nodes/Dialog360/Dialog360Trigger.node.ts b/nodes/Dialog360/Dialog360Trigger.node.ts
+index 4bae7263ff11d43783a7d37204ed6d9161c90345..f13956d2b4b7ed1abbdf879ad01ae51984c6ca80 100644
+--- a/nodes/Dialog360/Dialog360Trigger.node.ts
++++ b/nodes/Dialog360/Dialog360Trigger.node.ts
+@@ -28,7 +28,7 @@ export class Dialog360Trigger implements INodeType {
+ 		name: 'dialog360Trigger',
+ 		icon: { light: 'file:dialog360.svg', dark: 'file:dialog360.dark.svg' },
+ 		group: ['trigger'],
+-		version: 1,
++		version: [1, 1.1],
+ 		subtitle: '={{$parameter["events"].join(", ")}}',
+ 		description:
+ 			'Starts the workflow when a WhatsApp message arrives or a sent message changes status via 360dialog',
+@@ -90,6 +90,18 @@ export class Dialog360Trigger implements INodeType {
+ 					},
+ 				},
+ 			},
++			{
++				displayName:
++					'This trigger is version 1: orders, contacts, reactions, completed forms and other messages without fields of their own start the workflow, but their content is missing. To get it, replace this node with a new 360dialog Trigger, which adds the whole message as “raw”.',
++				name: 'missingContentNotice',
++				type: 'notice',
++				default: '',
++				displayOptions: {
++					show: {
++						'@version': [1],
++					},
++				},
++			},
+ 			{
+ 				displayName:
+ 					'Add the Webhook Secret to the 360dialog credential to reject requests that were not signed by 360dialog (x-360dialog-signature).',
+@@ -99,7 +111,7 @@ export class Dialog360Trigger implements INodeType {
+ 			},
+ 			{
+ 				displayName:
+-					'Users can hide their phone number behind a WhatsApp username. Key conversations on the always-present “fromUserId” (Business-Scoped User ID); treat “from” and “waId” as optional. A “system” event with “newUserId” means the user changed phone numbers and stored user IDs must be remapped.',
++					'Users can hide their phone number behind a WhatsApp username. Key conversations on the always-present “fromUserId” (Business-Scoped User ID); treat “from” and “waId” as optional. A “system” event with “newUserId” means the user’s ID changed, with or without a new phone number, and stored user IDs must be remapped.',
+ 				name: 'bsuidNotice',
+ 				type: 'notice',
+ 				default: '',
+@@ -173,6 +185,7 @@ export class Dialog360Trigger implements INodeType {
+ 			}
+ 		}
+ 
++		const version = this.getNode().typeVersion;
+ 		const events = this.getNodeParameter('events', ['messageReceived']) as string[];
+ 		const wantMessages = events.includes('messageReceived');
+ 		const wantStatuses = events.includes('statusUpdate');
+@@ -256,13 +269,13 @@ export class Dialog360Trigger implements INodeType {
+ 						timestamp: epochToIso(msg.timestamp),
+ 						type: msg.type,
+ 					};
+-					// Phone change: all BSUIDs for this user were regenerated. The
++					// Phone or ID change: all BSUIDs for this user were regenerated. The
+ 					// old one returns error 131009 forever — remap stored ids.
+ 					const system = msg.system as IDataObject | undefined;
+ 					if (system) {
+ 						flat.systemBody = system.body;
+-						flat.oldUserId = system.user_id;
+-						flat.newUserId = system.new_user_id;
++						flat.oldUserId = system.previous_user_id;
++						flat.newUserId = system.user_id;
+ 					}
+ 					const text = msg.text as IDataObject | undefined;
+ 					if (text) {
+@@ -296,6 +309,11 @@ export class Dialog360Trigger implements INodeType {
+ 						flat.interactiveReplyId = reply.id;
+ 						flat.interactiveReplyTitle = reply.title;
+ 					}
++					// The message as received, so no content is lost. Not in version 1:
++					// a field the next node doesn't expect can stop a workflow.
++					if (version >= 1.1) {
++						flat.raw = msg;
++					}
+ 					out.push(flat);
+ 				}
+ 			}
+diff --git a/templates/auto-reply-to-whatsapp-messages-with-360dialog.json b/templates/auto-reply-to-whatsapp-messages-with-360dialog.json
+index b152f05ff7af4ff7f99cdf4f766285ed0dfa5508..bb4645dc0b7c3cab884c7d725a7cd0035779b71b 100644
+--- a/templates/auto-reply-to-whatsapp-messages-with-360dialog.json
++++ b/templates/auto-reply-to-whatsapp-messages-with-360dialog.json
+@@ -46,7 +46,7 @@
+       "id": "c3f7a1d9-8e2b-4c60-a5f4-7d1b3e9c8a43",
+       "name": "Message Received",
+       "type": "@360dialog/n8n-nodes-360dialog.dialog360Trigger",
+-      "typeVersion": 1,
++      "typeVersion": 1.1,
+       "position": [-100, 120],
+       "webhookId": "b5e2c8a1-4f7d-4b39-9a6e-3c8f1d2b7e54"
+     },
+diff --git a/tests/Dialog360Trigger.inbound-types.test.ts b/tests/Dialog360Trigger.inbound-types.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b120e8e2d16d65a13634b05b49911bec5bcdd6d7
+--- /dev/null
++++ b/tests/Dialog360Trigger.inbound-types.test.ts
+@@ -0,0 +1,358 @@
++import type { IDataObject, IWebhookFunctions } from 'n8n-workflow';
++import { describe, expect, it } from 'vitest';
++
++import { Dialog360Trigger } from '../nodes/Dialog360/Dialog360Trigger.node';
++
++// Payloads follow the samples printed in Meta's webhook reference:
++// https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/order/
++// (…/contacts/, …/reaction/, …/text/, …/interactive/) and, for completed flows,
++// https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowswebhooks
++
++const sender: IDataObject = {
++	from: '16505551234',
++	from_user_id: 'US.13491208655302741918',
++	id: 'wamid.HBgLMTY1MDM4Nzk0MzkVAgASGBQzQUFERjg0NDEzNDdFODU3MUMxMAA=',
++	timestamp: '1750096325',
++};
++const contact: IDataObject = {
++	profile: { name: 'Sheena Nelson' },
++	wa_id: '16505551234',
++	user_id: 'US.13491208655302741918',
++};
++const businessPhone = '15550783881';
++
++// One webhook request with this `value`, and the items it starts the workflow with.
++const deliver = async (
++	value: IDataObject,
++	typeVersion: number,
++	staticData: IDataObject = {},
++): Promise<IDataObject[]> => {
++	const metadata = { display_phone_number: businessPhone, phone_number_id: '106540352242922' };
++	const body: IDataObject = {
++		object: 'whatsapp_business_account',
++		entry: [
++			{
++				id: '102290129340398',
++				changes: [
++					{
++						value: { messaging_product: 'whatsapp', metadata, ...structuredClone(value) },
++						field: 'messages',
++					},
++				],
++			},
++		],
++	};
++	const context = {
++		getNode: () => ({ typeVersion }),
++		getBodyData: () => body,
++		getWorkflowStaticData: () => staticData,
++		getCredentials: async () => ({ apiKey: 'key', webhookSecret: '' }),
++		getNodeParameter: (name: string, fallback: unknown) =>
++			name === 'events' ? ['messageReceived', 'statusUpdate'] : fallback,
++		helpers: { returnJsonArray: (items: IDataObject[]) => items.map((json) => ({ json })) },
++	} as unknown as IWebhookFunctions;
++	const result = await new Dialog360Trigger().webhook.call(context);
++	return (result.workflowData?.[0] ?? []).map((item) => item.json);
++};
++
++const receive = async (message: IDataObject, typeVersion = 1.1): Promise<IDataObject[]> =>
++	await deliver({ contacts: [contact], messages: [{ ...sender, ...message }] }, typeVersion);
++
++// Every object inside the item, itself included. JSON kept as a string counts too.
++const objectsIn = (value: unknown): object[] => {
++	if (typeof value === 'string' && /^[[{]/.test(value)) {
++		try {
++			return objectsIn(JSON.parse(value));
++		} catch {
++			return [];
++		}
++	}
++	if (value === null || typeof value !== 'object') return [];
++	return [value, ...Object.values(value).flatMap(objectsIn)];
++};
++const valuesIn = (item: IDataObject): unknown[] => objectsIn(item).flatMap((o) => Object.values(o));
++
++// These don't depend on field names: they only ask that what the customer sent
++// is somewhere in the item that starts the workflow.
++describe('Dialog360Trigger inbound message types', () => {
++	it('text: the text reaches the workflow', async () => {
++		const [item] = await receive({
++			type: 'text',
++			text: { body: 'Does it come in another color?' },
++		});
++		expect(valuesIn(item)).toContain('Does it come in another color?');
++	});
++
++	it('interactive button: the tapped button reaches the workflow', async () => {
++		const [item] = await receive({
++			type: 'interactive',
++			interactive: { type: 'button_reply', button_reply: { id: 'cancel-button', title: 'Cancel' } },
++		});
++		expect(valuesIn(item)).toEqual(expect.arrayContaining(['cancel-button', 'Cancel']));
++	});
++
++	it('order: the products, quantities, prices and note reach the workflow', async () => {
++		const [item] = await receive({
++			type: 'order',
++			order: {
++				catalog_id: '194836987003835',
++				text: 'Love these!',
++				product_items: [
++					{ product_retailer_id: 'di9ozbzfi4', quantity: 2, item_price: 30, currency: 'USD' },
++					{ product_retailer_id: 'nqryix03ez', quantity: 1, item_price: 25, currency: 'USD' },
++				],
++			},
++		});
++		const lines = objectsIn(item).map((o) => Object.values(o));
++		expect(lines).toContainEqual(expect.arrayContaining(['di9ozbzfi4', 2, 30, 'USD']));
++		expect(lines).toContainEqual(expect.arrayContaining(['nqryix03ez', 1, 25, 'USD']));
++		expect(valuesIn(item)).toEqual(expect.arrayContaining(['194836987003835', 'Love these!']));
++	});
++
++	it('completed flow: the answers to the form reach the workflow', async () => {
++		const [item] = await receive({
++			type: 'interactive',
++			context: { from: '15550783881', id: 'wamid.the-flow-we-sent' },
++			interactive: {
++				type: 'nfm_reply',
++				nfm_reply: {
++					name: 'flow',
++					body: 'Sent',
++					response_json:
++						'{"flow_token":"booking-1","name":"Jane","date":"2027-01-04","time":"18:30"}',
++				},
++			},
++		});
++		expect(valuesIn(item)).toEqual(
++			expect.arrayContaining(['booking-1', 'Jane', '2027-01-04', '18:30']),
++		);
++	});
++
++	it('contacts: the shared contact card reaches the workflow', async () => {
++		const [item] = await receive({
++			type: 'contacts',
++			contacts: [
++				{
++					name: {
++						first_name: 'Barbara',
++						last_name: 'Johnson',
++						formatted_name: 'Barbara J. Johnson',
++					},
++					org: { company: 'Social Tsunami' },
++					phones: [{ phone: '+1 (415) 555-0829', wa_id: '14125550829', type: 'MOBILE' }],
++				},
++			],
++		});
++		expect(valuesIn(item)).toEqual(
++			expect.arrayContaining(['Barbara J. Johnson', '+1 (415) 555-0829']),
++		);
++	});
++
++	// How a business gets the phone number of a customer who hides it behind a username:
++	// https://docs.360dialog.com/docs/resources/phone-numbers/usernames-and-bsuid#recovering-phone-numbers
++	it('contacts: a phone number shared with the "Share Contact Info" button reaches the workflow', async () => {
++		const [item] = await receive({
++			type: 'contacts',
++			contacts: [
++				{
++					origin: 'contact_request',
++					phones: [{ phone: '+1 (650) 555-9999', wa_id: '16505559999', type: 'CELL' }],
++				},
++			],
++		});
++		expect(valuesIn(item)).toEqual(
++			expect.arrayContaining(['contact_request', '+1 (650) 555-9999']),
++		);
++	});
++
++	it('reaction: the emoji and the message it answers reach the workflow', async () => {
++		const [item] = await receive({
++			type: 'reaction',
++			reaction: { message_id: 'wamid.the-message-reacted-to', emoji: '👍' },
++		});
++		expect(valuesIn(item)).toEqual(expect.arrayContaining(['wamid.the-message-reacted-to', '👍']));
++	});
++
++	it('removed reaction (no emoji field): the message it answered reaches the workflow', async () => {
++		const [item] = await receive({
++			type: 'reaction',
++			reaction: { message_id: 'wamid.the-message-reacted-to' },
++		});
++		expect(valuesIn(item)).toContain('wamid.the-message-reacted-to');
++	});
++});
++
++const withoutFieldsOfTheirOwn: Array<[string, IDataObject]> = [
++	[
++		'an order',
++		{
++			type: 'order',
++			order: {
++				catalog_id: '194836987003835',
++				text: 'Love these!',
++				product_items: [
++					{ product_retailer_id: 'di9ozbzfi4', quantity: 2, item_price: 7.99, currency: 'USD' },
++					{ product_retailer_id: 'nqryix03ez', quantity: 1, item_price: '25', currency: 'USD' },
++				],
++			},
++		},
++	],
++	[
++		'a contact',
++		{
++			type: 'contacts',
++			contacts: [{ phones: [{ phone: '+1 (415) 555-0829', wa_id: '14125550829' }] }],
++		},
++	],
++	['a reaction', { type: 'reaction', reaction: { message_id: 'wamid.reacted-to', emoji: '👍' } }],
++	[
++		'a completed flow',
++		{
++			type: 'interactive',
++			interactive: { type: 'nfm_reply', nfm_reply: { response_json: '{"a":1}' } },
++		},
++	],
++	[
++		'a shared product',
++		{
++			type: 'interactive',
++			interactive: { type: 'product', product: { retailer_id: '2lc20305pt' } },
++		},
++	],
++	[
++		'an edit',
++		{
++			type: 'edit',
++			edit: { original_message_id: 'wamid.edited', message: { text: { body: 'new' } } },
++		},
++	],
++	['a deleted message', { type: 'revoke', revoke: { original_message_id: 'wamid.deleted' } }],
++	['an unsupported message', { type: 'unsupported', errors: [{ code: 131051 }] }],
++	['a type that does not exist yet', { type: 'poll_vote', poll_vote: { options: ['Friday'] } }],
++	['a message without a type', { poll_vote: { options: ['Friday'] } }],
++];
++
++const withFieldsOfTheirOwn: Array<[string, IDataObject]> = [
++	['a text', { type: 'text', text: { body: 'hi' }, context: { id: 'wamid.replied-to' } }],
++	['an image', { type: 'image', image: { id: '1', mime_type: 'image/jpeg' } }],
++	['a video', { type: 'video', video: { id: '2', mime_type: 'video/mp4' } }],
++	['an audio', { type: 'audio', audio: { id: '3', mime_type: 'audio/ogg' } }],
++	['a document', { type: 'document', document: { id: '4', filename: 'receipt.pdf' } }],
++	['a sticker', { type: 'sticker', sticker: { id: '5', mime_type: 'image/webp' } }],
++	[
++		'a location',
++		{ type: 'location', location: { latitude: 37.4, longitude: -122.1, name: 'Philz' } },
++	],
++	['a template button', { type: 'button', button: { text: 'Stop', payload: 'stop' } }],
++	[
++		'a button reply',
++		{
++			type: 'interactive',
++			interactive: { button_reply: { id: 'cancel-button', title: 'Cancel' } },
++		},
++	],
++	[
++		'a list reply',
++		{ type: 'interactive', interactive: { list_reply: { id: 'express', title: 'Express' } } },
++	],
++	['a system event', { type: 'system', system: { body: 'User changed', user_id: 'US.1' } }],
++];
++
++describe('Dialog360Trigger raw message', () => {
++	it('keeps version 1 for existing workflows and gives new triggers 1.1', () => {
++		expect(new Dialog360Trigger().description.version).toEqual([1, 1.1]);
++	});
++
++	it.each([...withoutFieldsOfTheirOwn, ...withFieldsOfTheirOwn])(
++		'%s: version 1.1 adds the message as received, version 1 stays without it',
++		async (_, message) => {
++			const [existing, ...others] = await receive(message, 1);
++			expect(others).toEqual([]);
++			expect(existing).not.toHaveProperty('raw');
++			expect(await receive(message, 1.1)).toStrictEqual([
++				{ ...existing, raw: { ...sender, ...message } },
++			]);
++		},
++	);
++
++	it.each(withoutFieldsOfTheirOwn)('%s: nothing ends up in another field', async (_, message) => {
++		expect(await receive(message, 1)).toEqual([
++			{
++				event: 'message',
++				messageId: sender.id,
++				from: '16505551234',
++				waId: '16505551234',
++				fromUserId: 'US.13491208655302741918',
++				userId: 'US.13491208655302741918',
++				contactName: 'Sheena Nelson',
++				timestamp: '2025-06-16T17:52:05.000Z',
++				type: message.type,
++			},
++		]);
++	});
++});
++
++describe.each([1, 1.1])('Dialog360Trigger version %s', (version) => {
++	it('does not take a shared phone number for the hidden number of the sender', async () => {
++		const [item] = await deliver(
++			{
++				contacts: [{ profile: { name: 'Sheena Nelson' }, user_id: 'US.13491208655302741918' }],
++				messages: [
++					{
++						id: 'wamid.shared-number',
++						from_user_id: 'US.13491208655302741918',
++						type: 'contacts',
++						contacts: [{ phones: [{ phone: '+1 (650) 555-9999', wa_id: '16505559999' }] }],
++					},
++				],
++			},
++			version,
++		);
++		expect(item.type).toBe('contacts');
++		expect(item.from).toBeUndefined();
++		expect(item.waId).toBeUndefined();
++	});
++
++	it('leaves status updates without raw', async () => {
++		const status = { id: 'wamid.sent', status: 'read', recipient_id: '16505551234' };
++		const [item] = await deliver({ statuses: [status] }, version);
++		expect(item).toMatchObject({ event: 'status', status: 'read' });
++		expect(item).not.toHaveProperty('raw');
++	});
++
++	it('drops outbound echoes and redeliveries', async () => {
++		const order = { ...sender, type: 'order', order: { catalog_id: '1' } };
++		const staticData: IDataObject = {};
++		expect(await deliver({ messages: [{ ...order, from: businessPhone }] }, version)).toEqual([]);
++		expect(await deliver({ messages: [order] }, version, staticData)).toHaveLength(1);
++		expect(await deliver({ messages: [order] }, version, staticData)).toEqual([]);
++	});
++});
++
++// Meta sends the current ID in `user_id` and the one before the change in `previous_user_id`:
++// https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/system/
++describe.each([1, 1.1])('Dialog360Trigger changed user ID, version %s', (version) => {
++	const system: IDataObject = {
++		body: 'User Sheena Nelson changed from 16505551234 to 12195555358',
++		wa_id: '12195555358',
++		type: 'user_changed_number',
++		user_id: 'US.13491208655302741918',
++	};
++
++	it('puts the previous ID in oldUserId and the current one in newUserId', async () => {
++		const [item] = await receive(
++			{ type: 'system', system: { ...system, previous_user_id: 'US.10230984751029384756' } },
++			version,
++		);
++		expect(item).toMatchObject({
++			oldUserId: 'US.10230984751029384756',
++			newUserId: 'US.13491208655302741918',
++		});
++	});
++
++	it('leaves oldUserId empty when the previous ID is missing', async () => {
++		const [item] = await receive({ type: 'system', system }, version);
++		expect(item.oldUserId).toBeUndefined();
++		expect(item.newUserId).toBe('US.13491208655302741918');
++	});
++});
+diff --git a/tests/Dialog360Trigger.test.ts b/tests/Dialog360Trigger.test.ts
+index 637bcf993f47350697d04f04849c00e13d6480ba..1d8332b70b9c3e2f40028eb147ce3ccbf55b97b3 100644
+--- a/tests/Dialog360Trigger.test.ts
++++ b/tests/Dialog360Trigger.test.ts
+@@ -14,6 +14,7 @@ interface ContextOptions {
+ 
+ const makeContext = (body: IDataObject, staticData: IDataObject = {}, opts: ContextOptions = {}) =>
+ 	({
++		getNode: () => ({ typeVersion: 1 }),
+ 		getBodyData: () => body,
+ 		getWorkflowStaticData: () => staticData,
+ 		getCredentials: async () => ({ apiKey: 'key', webhookSecret: opts.secret ?? '' }),
+@@ -138,8 +139,8 @@ describe('Dialog360Trigger webhook', () => {
+ 						type: 'system',
+ 						system: {
+ 							body: 'User changed phone number',
+-							user_id: 'ES.98765432109876543210',
+-							new_user_id: 'ES.55555555555555555555',
++							user_id: 'ES.55555555555555555555',
++							previous_user_id: 'ES.98765432109876543210',
+ 						},
+ 					},
+ 				],

@@ -1,0 +1,47 @@
+ok   1    call permission accepted (Meta: calling/user-call-permissions; no top-level type)
+ok   1.1  call permission accepted (Meta: calling/user-call-permissions; no top-level type)
+ok   1    one-click payment (Meta: payments-br, interactive payment_method)
+ok   1.1  one-click payment (Meta: payments-br, interactive payment_method)
+ok   1    address reply, first shape (Meta: address-messages; interactive.type "interactive")
+ok   1.1  address reply, first shape (Meta: address-messages; interactive.type "interactive")
+ok   1    first contact (360dialog: request_welcome, no block at all)
+ok   1.1  first contact (360dialog: request_welcome, no block at all)
+ok   1    unknown with errors (360dialog)
+ok   1.1  unknown with errors (360dialog)
+ok   1    unavailable message 131060 (Meta: first message to a Business app number)
+ok   1.1  unavailable message 131060 (Meta: first message to a Business app number)
+ok   1    order from an ad, as a reply
+ok   1.1  order from an ad, as a reply
+ok   1    order from a customer who hides the phone
+ok   1.1  order from a customer who hides the phone
+ok   1    order with no lines
+ok   1.1  order with no lines
+ok   1    order with 30 lines
+ok   1.1  order with 30 lines
+ok   1    a shared contact with several cards, in a group
+ok   1.1  a shared contact with several cards, in a group
+ok   1    empty text body
+ok   1.1  empty text body
+ok   1    location at 0,0
+ok   1.1  location at 0,0
+ok   1    image from an ad
+ok   1.1  image from an ad
+ok   1    old system message without user IDs
+ok   1.1  old system message without user IDs
+ok   1    system message, ID only, no phone
+ok   1.1  system message, ID only, no phone
+ok   1    a key called __proto__ inside the message
+ok   1.1  a key called __proto__ inside the message
+ok   1    photo from the chat history sync (Meta: field "history")
+ok   1.1  photo from the chat history sync (Meta: field "history")
+ok   1  five things in one request  ["status:false","order:true","text:false","reaction:true","revoke:true"]
+ok   1.1  five things in one request  ["status:false","order:true","text:true","reaction:true","revoke:true"]
+info typeVersion undefined: raw on a text = false
+info typeVersion "1": raw on a text = false
+info typeVersion "1.1": raw on a text = true
+info typeVersion 2: raw on a text = true
+ok   a resend of an order that 1.0.2 already took is dropped after the update (so its content is still lost)
+info version 1, number change: {"event":"message","messageId":"wamid.14","from":"16505551234","fromUserId":"US.13491208655302741918","timestamp":"2025-06-16T17:52:05.000Z","type":"system","systemBody":"User A changed from 1 to 2"}
+info version 1, group text: {"event":"message","messageId":"wamid.26","from":"16505551234","waId":"16505551234","fromUserId":"US.13491208655302741918","userId":"US.13491208655302741918","contactName":"Sheena Nelson","timestamp":"2025-06-16T17:52:05.000Z","type":"text","text":"hi all"}
+Object polluted: false
+all as expected
