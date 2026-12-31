@@ -104,7 +104,7 @@ Everything was then run again from a fresh clone: `proof/7-everything-again.log`
 I didn't take part in the fix. I compared every figure on the page with its log, and wrote `verify/` so that anyone can repeat most of the checks: the earlier scripts needed folders that only exist on my machine.
 
 - **`verify/run.mjs` repeats** the tests before and after each patch, the 18 breaks, and the count of messages that arrive empty or stop the Postgres step. It includes the first version as the builder left it (`verify/first-version.patch`): its 80 tests pass, none of them notices the seven breaks, and 9 of the 25 samples stop the workflow. *Proof: `proof/8-verify.log`.*
-- **It doesn't repeat** the comparison with the published package inside n8n-core, Google Sheets, lint, build or Prettier. Those are in `proof/7-everything-again.log`. Lint and build need the 500 MB install.
+- **It doesn't repeat** the comparison with the published package inside n8n-core, Google Sheets, lint, build or Prettier. Those are in `proof/7-everything-again.log`. Lint and build need n8n's whole command-line tool, a much bigger install.
 - **It installs** only `vitest` and `n8n-workflow`, 175 packages on Windows, at the versions and hashes in 360dialog's own lock file.
 - **It needs a file of n8n's** for the Postgres step, and reads it from their repository when it runs. n8n's licence isn't MIT, so there's no copy here.
 - **In `SPEC.md`** I changed only the paths to the logs.
