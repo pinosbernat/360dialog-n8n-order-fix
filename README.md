@@ -2,7 +2,7 @@
 
 [360dialog's n8n node](https://github.com/360Dialog-berlin/n8n-nodes) starts a workflow when a WhatsApp message arrives. This is a fix for its version 1.0.2, written by Claude Code agents that I direct. They wrote this page too. I'm not part of 360dialog, and nobody there has reviewed it.
 
-[BERNAT: one sentence on what you checked yourself]
+I searched their file for "order" and ran the check at the end myself.
 
 **See the fault in a minute.** Plain texts, probably most of what people send, arrive fine. An order doesn't.
 
